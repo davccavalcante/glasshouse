@@ -1,0 +1,244 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 600" role="img" aria-label="How Glasshouse works, a four-stage pipeline. Stage 1 CAPTURE: observe() wraps each agent step into a content-hashed span, producing a stream of typed spans. Stage 2 ANALYZE: the spans collapse into a transparent agent graph of priced, typed, cycle-checked nodes, a Planner (o-planner), a Researcher (claude-researcher) with a runtime loop, and a Verifier (gemini-checker), over which Glasshouse computes drift, loops, and failure attribution with a total cost. Stage 3 SEAL: sensitive fields are redacted, then the run is linked into a tamper-evident SHA-256 audit chain and Ed25519 signed. Stage 4 OPEN: the trace opens anywhere on your own infrastructure through a self-contained HTML viewer, the glasshouse verify command, and OpenTelemetry, not a black box. A three-audience band reads the value for developers, enthusiasts, and investors.">
+  <title>How Glasshouse works</title>
+  <desc>A four-stage pipeline. CAPTURE: observe() turns each agent step into a content-hashed span. ANALYZE: spans collapse into a priced, typed, cycle-checked agent graph with drift, loops, and failure attribution. SEAL: redact, then hash-chain and Ed25519 sign. OPEN: the trace opens through a self-contained HTML viewer, the glasshouse verify command, and OpenTelemetry, on your own infrastructure, not a black box. Read for developers, enthusiasts, and investors.</desc>
+
+  <defs>
+    <marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M0,1 L9,5 L0,9" fill="none" stroke="#78716c" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+    </marker>
+    <marker id="ahg" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M0,1 L9,5 L0,9" fill="none" stroke="#15803d" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+    </marker>
+  </defs>
+
+  <!-- Canvas (the .hero-art container supplies the rounded card, border and shadow) -->
+  <rect x="0" y="0" width="600" height="600" fill="#ffffff"/>
+
+  <!-- ============================ HEADER ============================ -->
+  <text x="40" y="46" font-family="'JetBrains Mono', ui-monospace, monospace" font-size="12.5" font-weight="500" fill="#78716c" letter-spacing="0.06em">@takk/glasshouse</text>
+  <text x="40" y="79" font-family="Newsreader, Georgia, serif" font-size="27" font-weight="500" fill="#1c1917">How Glasshouse works</text>
+  <text x="40" y="99" font-family="Inter, sans-serif" font-size="12.5" font-weight="500" fill="#57534e">A transparent, verifiable x-ray of your Massive Intelligence (IM) swarm.</text>
+  <line x1="40" y1="114" x2="560" y2="114" stroke="#e7e5e4" stroke-width="1"/>
+
+  <!-- ============================ STAGE RAIL ============================ -->
+  <line x1="54" y1="150" x2="54" y2="456" stroke="#e7e5e4" stroke-width="1.6"/>
+  <g font-family="Inter, sans-serif" font-size="12" font-weight="700" fill="#fafaf9" text-anchor="middle">
+    <circle cx="54" cy="150" r="12" fill="#1c1917"/><text x="54" y="154">1</text>
+    <circle cx="54" cy="232" r="12" fill="#1c1917"/><text x="54" y="236">2</text>
+    <circle cx="54" cy="384" r="12" fill="#1c1917"/><text x="54" y="388">3</text>
+    <circle cx="54" cy="456" r="12" fill="#1c1917"/><text x="54" y="460">4</text>
+  </g>
+
+  <!-- ============================ STAGE 1: CAPTURE ============================ -->
+  <text x="86" y="146" font-family="Inter, sans-serif" font-size="11.5" font-weight="700" fill="#1c1917" letter-spacing="0.05em">CAPTURE</text>
+  <text x="86" y="163" font-family="Inter, sans-serif" font-size="10.5" font-weight="500" fill="#57534e">observe() wraps each agent step into a content-hashed span</text>
+
+  <!-- observe() API pill -->
+  <g>
+    <rect x="86" y="176" width="120" height="30" rx="15" fill="#1c1917"/>
+    <g transform="translate(100, 184)" fill="none" stroke="#fafaf9" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M1,7 C5,2 13,2 17,7 C13,12 5,12 1,7 Z"/>
+      <circle cx="9" cy="7" r="2.4"/>
+    </g>
+    <text x="126" y="196" font-family="'JetBrains Mono', monospace" font-size="12.5" font-weight="500" fill="#fafaf9">observe()</text>
+  </g>
+  <line x1="206" y1="191" x2="238" y2="191" stroke="#78716c" stroke-width="1.6" marker-end="url(#ah)"/>
+
+  <!-- span bus: a stream of typed, hashed spans -->
+  <g>
+    <rect x="240" y="176" width="320" height="30" rx="15" fill="#fafaf9" stroke="#d6d3d1" stroke-width="1"/>
+    <text x="256" y="196" font-family="'JetBrains Mono', monospace" font-size="11" fill="#57534e">spans</text>
+    <g stroke-width="2.4" stroke-linecap="round">
+      <line x1="312" y1="184" x2="312" y2="198" stroke="#1c1917"/>
+      <line x1="322" y1="184" x2="322" y2="198" stroke="#78716c"/>
+      <line x1="332" y1="184" x2="332" y2="198" stroke="#f5a98a"/>
+      <line x1="342" y1="184" x2="342" y2="198" stroke="#1c1917"/>
+      <line x1="352" y1="184" x2="352" y2="198" stroke="#15803d"/>
+      <line x1="362" y1="184" x2="362" y2="198" stroke="#78716c"/>
+      <line x1="372" y1="184" x2="372" y2="198" stroke="#1c1917"/>
+      <line x1="382" y1="184" x2="382" y2="198" stroke="#f5a98a"/>
+      <line x1="392" y1="184" x2="392" y2="198" stroke="#78716c"/>
+      <line x1="402" y1="184" x2="402" y2="198" stroke="#1c1917"/>
+    </g>
+    <g transform="translate(430, 183)" fill="none" stroke="#78716c" stroke-width="1.5" stroke-linecap="round">
+      <line x1="2" y1="2" x2="0.5" y2="14"/>
+      <line x1="9" y1="2" x2="7.5" y2="14"/>
+      <line x1="0" y1="6" x2="11" y2="6"/>
+      <line x1="0" y1="10" x2="11" y2="10"/>
+    </g>
+    <text x="450" y="196" font-family="'JetBrains Mono', monospace" font-size="10.5" fill="#78716c">SHA-256, typed</text>
+  </g>
+  <line x1="323" y1="206" x2="323" y2="224" stroke="#78716c" stroke-width="1.6" marker-end="url(#ah)"/>
+
+  <!-- ============================ STAGE 2: ANALYZE ============================ -->
+  <text x="86" y="228" font-family="Inter, sans-serif" font-size="11.5" font-weight="700" fill="#1c1917" letter-spacing="0.05em">ANALYZE</text>
+  <text x="86" y="245" font-family="Inter, sans-serif" font-size="10.5" font-weight="500" fill="#57534e">spans collapse into a priced, typed, cycle-checked agent graph</text>
+
+  <!-- Planner node -->
+  <g>
+    <rect x="86" y="260" width="146" height="76" rx="12" fill="#fafaf9" stroke="#d6d3d1" stroke-width="1"/>
+    <g transform="translate(102, 276)" fill="none" stroke="#1c1917" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M9,1.5 A5.5,5.5 0 0 0 3.5,12 V13.5 H14.5 V12 A5.5,5.5 0 0 0 9,1.5 Z"/>
+      <line x1="6" y1="16.5" x2="12" y2="16.5"/>
+    </g>
+    <text x="128" y="288" font-family="Inter, sans-serif" font-size="13" font-weight="700" fill="#1c1917">Planner</text>
+    <text x="102" y="312" font-family="'JetBrains Mono', monospace" font-size="10.5" fill="#57534e">o-planner</text>
+    <text x="102" y="328" font-family="'JetBrains Mono', monospace" font-size="9.5" fill="#78716c">n0 . $0.0013</text>
+  </g>
+  <line x1="232" y1="298" x2="249" y2="298" stroke="#78716c" stroke-width="1.6" marker-end="url(#ah)"/>
+
+  <!-- Researcher node -->
+  <g>
+    <rect x="251" y="260" width="146" height="76" rx="12" fill="#fafaf9" stroke="#d6d3d1" stroke-width="1"/>
+    <g transform="translate(267, 276)" fill="none" stroke="#1c1917" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M9,1.5 L16.5,5.5 V13.5 L9,17.5 L1.5,13.5 V5.5 Z"/>
+      <line x1="1.5" y1="5.5" x2="9" y2="9.5"/>
+      <line x1="16.5" y1="5.5" x2="9" y2="9.5"/>
+      <line x1="9" y1="9.5" x2="9" y2="17.5"/>
+    </g>
+    <text x="293" y="288" font-family="Inter, sans-serif" font-size="13" font-weight="700" fill="#1c1917">Researcher</text>
+    <text x="267" y="312" font-family="'JetBrains Mono', monospace" font-size="10.5" fill="#57534e">claude-researcher</text>
+    <text x="267" y="328" font-family="'JetBrains Mono', monospace" font-size="9.5" fill="#78716c">n1 . $0.0013</text>
+  </g>
+  <line x1="397" y1="298" x2="414" y2="298" stroke="#78716c" stroke-width="1.6" marker-end="url(#ah)"/>
+
+  <!-- Verifier node -->
+  <g>
+    <rect x="414" y="260" width="146" height="76" rx="12" fill="#fafaf9" stroke="#d6d3d1" stroke-width="1"/>
+    <g transform="translate(430, 276)" fill="none" stroke="#1c1917" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M9,1.5 L15.5,4.5 V9.5 C15.5,13.5 12.5,16 9,17.5 C5.5,16 2.5,13.5 2.5,9.5 V4.5 Z"/>
+      <path d="M5.5,9.5 L8,12 L12.5,6.5" stroke="#15803d"/>
+    </g>
+    <text x="456" y="288" font-family="Inter, sans-serif" font-size="13" font-weight="700" fill="#1c1917">Verifier</text>
+    <text x="430" y="312" font-family="'JetBrains Mono', monospace" font-size="10.5" fill="#57534e">gemini-checker</text>
+    <text x="430" y="328" font-family="'JetBrains Mono', monospace" font-size="9.5" fill="#78716c">n2 . $0.0005</text>
+  </g>
+
+  <!-- findings legend: drift, loops, attribution, cost, computed over the graph -->
+  <g transform="translate(86, 352)">
+    <!-- drift (sparkline) -->
+    <polyline points="0,10 5,6 9,9 14,2 19,7" fill="none" stroke="#78716c" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="14" cy="2" r="1.9" fill="#f5a98a"/>
+    <text x="25" y="11" font-family="Inter, sans-serif" font-size="10.5" font-weight="500" fill="#78716c">drift</text>
+    <!-- loops -->
+    <g transform="translate(70, 0)" fill="none" stroke="#78716c" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M2,6 A6,6 0 1 1 1.4,9"/>
+      <path d="M1.4,9 L0,5.5 L4,6"/>
+    </g>
+    <text x="90" y="11" font-family="Inter, sans-serif" font-size="10.5" font-weight="500" fill="#78716c">loops</text>
+    <!-- attribution (target) -->
+    <g transform="translate(150, 1)">
+      <circle cx="6" cy="5" r="6" fill="none" stroke="#b91c1c" stroke-width="1.5"/>
+      <circle cx="6" cy="5" r="2" fill="#b91c1c"/>
+    </g>
+    <text x="168" y="11" font-family="Inter, sans-serif" font-size="10.5" font-weight="500" fill="#78716c">attribution</text>
+    <!-- total cost -->
+    <text x="474" y="11" text-anchor="end" font-family="'JetBrains Mono', monospace" font-size="10.5" font-weight="500" fill="#57534e">total $0.0031</text>
+  </g>
+  <line x1="323" y1="368" x2="323" y2="378" stroke="#78716c" stroke-width="1.6" marker-end="url(#ah)"/>
+
+  <!-- ============================ STAGE 3: SEAL ============================ -->
+  <text x="86" y="380" font-family="Inter, sans-serif" font-size="11.5" font-weight="700" fill="#1c1917" letter-spacing="0.05em">SEAL</text>
+  <text x="86" y="397" font-family="Inter, sans-serif" font-size="10.5" font-weight="500" fill="#57534e">redact sensitive fields, then hash-chain and Ed25519 sign</text>
+
+  <g transform="translate(86, 406)">
+    <!-- redact glyph -->
+    <g transform="translate(0, 4)" fill="none" stroke="#78716c" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M1,8 C4,3 12,3 15,8 C12,13 4,13 1,8 Z"/>
+      <line x1="3" y1="13.5" x2="13" y2="2.5"/>
+    </g>
+    <text x="22" y="16" font-family="Inter, sans-serif" font-size="10.5" font-weight="500" fill="#78716c">redact</text>
+    <!-- hash chain of three linked, checked blocks -->
+    <g transform="translate(92, 0)">
+      <rect x="0" y="1" width="40" height="22" rx="5" fill="#f0fdf4" stroke="#15803d" stroke-width="1.2"/>
+      <rect x="66" y="1" width="40" height="22" rx="5" fill="#f0fdf4" stroke="#15803d" stroke-width="1.2"/>
+      <rect x="132" y="1" width="40" height="22" rx="5" fill="#f0fdf4" stroke="#15803d" stroke-width="1.2"/>
+      <line x1="40" y1="12" x2="66" y2="12" stroke="#15803d" stroke-width="1.4"/>
+      <line x1="106" y1="12" x2="132" y2="12" stroke="#15803d" stroke-width="1.4"/>
+      <path d="M14,12 l4,4 l8,-8" fill="none" stroke="#15803d" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M80,12 l4,4 l8,-8" fill="none" stroke="#15803d" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M146,12 l4,4 l8,-8" fill="none" stroke="#15803d" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+    </g>
+    <!-- Ed25519 key glyph -->
+    <g transform="translate(288, 2)" fill="none" stroke="#15803d" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+      <circle cx="5" cy="6" r="4"/>
+      <line x1="8" y1="9" x2="18" y2="19"/>
+      <line x1="14" y1="15" x2="17" y2="12"/>
+      <line x1="16" y1="17" x2="19" y2="14"/>
+    </g>
+    <text x="312" y="16" font-family="Inter, sans-serif" font-size="10.5" font-weight="600" fill="#15803d">tamper-evident</text>
+  </g>
+  <line x1="323" y1="432" x2="323" y2="450" stroke="#15803d" stroke-width="1.6" marker-end="url(#ahg)"/>
+
+  <!-- ============================ STAGE 4: OPEN ============================ -->
+  <text x="86" y="452" font-family="Inter, sans-serif" font-size="11.5" font-weight="700" fill="#1c1917" letter-spacing="0.05em">OPEN</text>
+  <text x="86" y="469" font-family="Inter, sans-serif" font-size="10.5" font-weight="500" fill="#57534e">open the trace anywhere, on your own infrastructure</text>
+
+  <!-- three open surfaces -->
+  <g>
+    <!-- HTML viewer -->
+    <rect x="86" y="480" width="152" height="34" rx="9" fill="#ffffff" stroke="#d6d3d1" stroke-width="1"/>
+    <g transform="translate(100, 489)" fill="none" stroke="#1c1917" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+      <rect x="0" y="0" width="17" height="15" rx="2.5"/>
+      <line x1="0" y1="5" x2="17" y2="5"/>
+      <circle cx="3" cy="2.6" r="0.5" fill="#1c1917"/>
+      <circle cx="5.6" cy="2.6" r="0.5" fill="#1c1917"/>
+    </g>
+    <text x="126" y="501" font-family="Inter, sans-serif" font-size="11" font-weight="600" fill="#1c1917">HTML viewer</text>
+
+    <!-- CLI verify -->
+    <rect x="246" y="480" width="152" height="34" rx="9" fill="#ffffff" stroke="#d6d3d1" stroke-width="1"/>
+    <g transform="translate(260, 489)" fill="none" stroke="#1c1917" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+      <rect x="0" y="0" width="17" height="15" rx="2.5"/>
+      <path d="M3.5,5 L6.5,7.5 L3.5,10"/>
+      <line x1="8.5" y1="10.5" x2="13" y2="10.5"/>
+    </g>
+    <text x="286" y="497" font-family="'JetBrains Mono', monospace" font-size="10" font-weight="500" fill="#1c1917">glasshouse verify</text>
+    <text x="286" y="509" font-family="'JetBrains Mono', monospace" font-size="9.5" font-weight="500" fill="#15803d">exit 0</text>
+
+    <!-- OpenTelemetry -->
+    <rect x="406" y="480" width="154" height="34" rx="9" fill="#ffffff" stroke="#d6d3d1" stroke-width="1"/>
+    <g transform="translate(420, 488)" fill="none" stroke="#1c1917" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+      <circle cx="8" cy="9" r="2.4"/>
+      <path d="M3.2,4.2 A6.8,6.8 0 0 0 3.2,13.8"/>
+      <path d="M12.8,4.2 A6.8,6.8 0 0 1 12.8,13.8"/>
+    </g>
+    <text x="446" y="501" font-family="Inter, sans-serif" font-size="11" font-weight="600" fill="#1c1917">OpenTelemetry</text>
+  </g>
+
+  <!-- ============================ AUDIENCE BAND ============================ -->
+  <line x1="40" y1="530" x2="560" y2="530" stroke="#e7e5e4" stroke-width="1"/>
+
+  <!-- FOR DEVELOPERS -->
+  <g transform="translate(40, 544)">
+    <g fill="none" stroke="#1c1917" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M7,3 L2,9 L7,15"/>
+      <path d="M16,3 L21,9 L16,15"/>
+    </g>
+    <text x="30" y="13" font-family="Inter, sans-serif" font-size="11" font-weight="700" fill="#1c1917" letter-spacing="0.03em">FOR DEVELOPERS</text>
+    <text x="0" y="33" font-family="Inter, sans-serif" font-size="10.5" font-weight="500" fill="#57534e">Wrap observe(), read the</text>
+    <text x="0" y="47" font-family="Inter, sans-serif" font-size="10.5" font-weight="500" fill="#57534e">graph, drift, and blame.</text>
+  </g>
+
+  <!-- THE IDEA -->
+  <g transform="translate(224, 544)">
+    <g fill="none" stroke="#1c1917" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+      <circle cx="11" cy="9" r="9"/>
+      <path d="M11,4 L13.2,9 L11,14 L8.8,9 Z"/>
+    </g>
+    <text x="30" y="13" font-family="Inter, sans-serif" font-size="11" font-weight="700" fill="#1c1917" letter-spacing="0.03em">THE IDEA</text>
+    <text x="0" y="33" font-family="Inter, sans-serif" font-size="10.5" font-weight="500" fill="#57534e">A live x-ray of the swarm,</text>
+    <text x="0" y="47" font-family="Inter, sans-serif" font-size="10.5" font-weight="500" fill="#57534e">no black box.</text>
+  </g>
+
+  <!-- FOR INVESTORS -->
+  <g transform="translate(408, 544)">
+    <g fill="none" stroke="#1c1917" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M2,15 L8,8 L12,12 L20,3"/>
+      <path d="M15,3 L20,3 L20,8"/>
+    </g>
+    <text x="30" y="13" font-family="Inter, sans-serif" font-size="11" font-weight="700" fill="#1c1917" letter-spacing="0.03em">FOR INVESTORS</text>
+    <text x="0" y="33" font-family="Inter, sans-serif" font-size="10.5" font-weight="500" fill="#57534e">The open, verifiable</text>
+    <text x="0" y="47" font-family="Inter, sans-serif" font-size="10.5" font-weight="500" fill="#57534e">observability layer for agents.</text>
+  </g>
+</svg>

@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://glasshouse.takk.ag/sitemap.xml

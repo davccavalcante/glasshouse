@@ -1,0 +1,7 @@
+# Single-package repository. This file exists to pin build-script policy: the
+# only dependency permitted to run an install build script is esbuild (pulled in
+# by tsup and vitest), and it is explicitly ignored so no native build runs at
+# install time. Every other transitive build script is blocked, shrinking the
+# supply-chain surface in line with the family's zero-trust install policy.
+ignoredBuiltDependencies:
+  - esbuild

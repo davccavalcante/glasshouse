@@ -1,0 +1,248 @@
+{
+  "name": "@takk/glasshouse",
+  "version": "1.0.0",
+  "description": "Observability and a transparent, auditable agent graph for Massive Intelligence (IM) swarms: OpenTelemetry-compatible span tracing, incremental drift detection, failure attribution, loop detection, thirteen alert channels, and SHA-256-chained, Ed25519-signed trace logs. Zero dependencies, node-free core, TypeScript-first.",
+  "type": "module",
+  "license": "Apache-2.0",
+  "author": {
+    "name": "David C Cavalcante",
+    "email": "davcavalcante@proton.me",
+    "url": "https://linkedin.com/in/hellodav"
+  },
+  "homepage": "https://glasshouse.takk.ag",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/davccavalcante/glasshouse.git"
+  },
+  "bugs": {
+    "url": "https://github.com/davccavalcante/glasshouse/issues"
+  },
+  "publishConfig": {
+    "access": "public",
+    "provenance": true
+  },
+  "keywords": [
+    "observability",
+    "tracing",
+    "opentelemetry",
+    "agent-graph",
+    "multi-agent",
+    "llm-observability",
+    "drift-detection",
+    "failure-attribution",
+    "loop-detection",
+    "ai-agents",
+    "agentic",
+    "mcp",
+    "spans",
+    "telemetry",
+    "auditability",
+    "typescript",
+    "nodejs",
+    "openai",
+    "anthropic",
+    "edge"
+  ],
+  "engines": {
+    "node": ">=20"
+  },
+  "packageManager": "pnpm@10.34.1",
+  "sideEffects": false,
+  "bin": {
+    "glasshouse": "dist/cli/index.js"
+  },
+  "main": "./dist/index.cjs",
+  "module": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": {
+        "import": "./dist/index.d.ts",
+        "require": "./dist/index.d.cts"
+      },
+      "import": "./dist/index.js",
+      "require": "./dist/index.cjs"
+    },
+    "./span": {
+      "types": {
+        "import": "./dist/span/index.d.ts",
+        "require": "./dist/span/index.d.cts"
+      },
+      "import": "./dist/span/index.js",
+      "require": "./dist/span/index.cjs"
+    },
+    "./tracer": {
+      "types": {
+        "import": "./dist/tracer/index.d.ts",
+        "require": "./dist/tracer/index.d.cts"
+      },
+      "import": "./dist/tracer/index.js",
+      "require": "./dist/tracer/index.cjs"
+    },
+    "./otel": {
+      "types": {
+        "import": "./dist/otel/index.d.ts",
+        "require": "./dist/otel/index.d.cts"
+      },
+      "import": "./dist/otel/index.js",
+      "require": "./dist/otel/index.cjs"
+    },
+    "./graph": {
+      "types": {
+        "import": "./dist/graph/index.d.ts",
+        "require": "./dist/graph/index.d.cts"
+      },
+      "import": "./dist/graph/index.js",
+      "require": "./dist/graph/index.cjs"
+    },
+    "./drift": {
+      "types": {
+        "import": "./dist/drift/index.d.ts",
+        "require": "./dist/drift/index.d.cts"
+      },
+      "import": "./dist/drift/index.js",
+      "require": "./dist/drift/index.cjs"
+    },
+    "./attribution": {
+      "types": {
+        "import": "./dist/attribution/index.d.ts",
+        "require": "./dist/attribution/index.d.cts"
+      },
+      "import": "./dist/attribution/index.js",
+      "require": "./dist/attribution/index.cjs"
+    },
+    "./loops": {
+      "types": {
+        "import": "./dist/loops/index.d.ts",
+        "require": "./dist/loops/index.d.cts"
+      },
+      "import": "./dist/loops/index.js",
+      "require": "./dist/loops/index.cjs"
+    },
+    "./alerts": {
+      "types": {
+        "import": "./dist/alerts/index.d.ts",
+        "require": "./dist/alerts/index.d.cts"
+      },
+      "import": "./dist/alerts/index.js",
+      "require": "./dist/alerts/index.cjs"
+    },
+    "./sampling": {
+      "types": {
+        "import": "./dist/sampling/index.d.ts",
+        "require": "./dist/sampling/index.d.cts"
+      },
+      "import": "./dist/sampling/index.js",
+      "require": "./dist/sampling/index.cjs"
+    },
+    "./redaction": {
+      "types": {
+        "import": "./dist/redaction/index.d.ts",
+        "require": "./dist/redaction/index.d.cts"
+      },
+      "import": "./dist/redaction/index.js",
+      "require": "./dist/redaction/index.cjs"
+    },
+    "./audit": {
+      "types": {
+        "import": "./dist/audit/index.d.ts",
+        "require": "./dist/audit/index.d.cts"
+      },
+      "import": "./dist/audit/index.js",
+      "require": "./dist/audit/index.cjs"
+    },
+    "./signing": {
+      "types": {
+        "import": "./dist/signing/index.d.ts",
+        "require": "./dist/signing/index.d.cts"
+      },
+      "import": "./dist/signing/index.js",
+      "require": "./dist/signing/index.cjs"
+    },
+    "./mcp": {
+      "types": {
+        "import": "./dist/mcp/index.d.ts",
+        "require": "./dist/mcp/index.d.cts"
+      },
+      "import": "./dist/mcp/index.js",
+      "require": "./dist/mcp/index.cjs"
+    },
+    "./glasshouse": {
+      "types": {
+        "import": "./dist/glasshouse/index.d.ts",
+        "require": "./dist/glasshouse/index.d.cts"
+      },
+      "import": "./dist/glasshouse/index.js",
+      "require": "./dist/glasshouse/index.cjs"
+    },
+    "./edge": {
+      "types": {
+        "import": "./dist/edge/index.d.ts",
+        "require": "./dist/edge/index.d.cts"
+      },
+      "import": "./dist/edge/index.js",
+      "require": "./dist/edge/index.cjs"
+    },
+    "./node": {
+      "types": {
+        "import": "./dist/node/index.d.ts",
+        "require": "./dist/node/index.d.cts"
+      },
+      "import": "./dist/node/index.js",
+      "require": "./dist/node/index.cjs"
+    },
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE",
+    "NOTICE",
+    "CHANGELOG.md",
+    "SPEC.md",
+    "SECURITY.md",
+    "PRIVACY.md"
+  ],
+  "scripts": {
+    "build": "tsup",
+    "dev": "tsup --watch",
+    "typecheck": "tsc --noEmit",
+    "lint": "biome check .",
+    "lint:fix": "biome check --write .",
+    "format": "biome format --write .",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "test:coverage": "vitest run --coverage",
+    "smoke:dist": "node scripts/smoke-dist.mjs",
+    "publint": "publint",
+    "attw": "attw --pack --profile node16",
+    "size": "size-limit",
+    "verify": "biome check . && tsc --noEmit && vitest run && tsup && node scripts/smoke-dist.mjs && publint",
+    "prepublishOnly": "pnpm run build"
+  },
+  "peerDependencies": {
+    "@takk/caduceus": ">=1.0.0",
+    "@takk/coryphaeus": ">=1.0.0"
+  },
+  "peerDependenciesMeta": {
+    "@takk/caduceus": {
+      "optional": true
+    },
+    "@takk/coryphaeus": {
+      "optional": true
+    }
+  },
+  "devDependencies": {
+    "@arethetypeswrong/cli": "^0.18.2",
+    "@biomejs/biome": "^2.3.4",
+    "@size-limit/file": "^11.2.0",
+    "@types/node": "^25.0.0",
+    "@vitest/coverage-v8": "^3.2.4",
+    "publint": "^0.3.14",
+    "size-limit": "^11.2.0",
+    "tsup": "^8.5.0",
+    "tsx": "^4.20.6",
+    "typescript": "^6.0.0",
+    "vitest": "^3.2.4"
+  }
+}
